@@ -19,6 +19,7 @@ For the complete technical history, use `git log`.
   game's ThemeExtras menu.
 - Added Details View context-menu actions for selected Playnite and
   optional extension folders and settings.
+- Added Logos folder handling to the ImageRotater folder actions.
 
 ### Fixed
 
@@ -33,7 +34,6 @@ For the complete technical history, use `git log`.
 
 - Added an optional filter to the shared game-menu item builder so an
   integration can expose only part of a plugin's menu.
-
 - Removed the obsolete screenshot-folder resolver from ThemeExtras.
   ScreenshotsVisualizer now owns screenshot-folder configuration and
   exposes the action used by ThemeExtras.
@@ -43,11 +43,6 @@ For the complete technical history, use `git log`.
 - Added local development and formatting-tool configuration.
 - Improved project metadata and local development ignore rules.
 - Applied automated C# formatting while evaluating code-quality tools.
-
-## Historical notes
-
-- The fork was created in July 2025 as a learning and experimentation
-  space for AI-assisted development while the original addon author had
-  been inactive for an extended period.
-- The fork retains the original extension identity and remains compatible
-  with themes using the ThemeExtras manifest format.
+- Updated the PlayniteSDK build dependency to 6.18.0 and Newtonsoft.Json
+  to 13.0.4.
+- Added repository documentation for users, theme authors, and developers.

@@ -16,7 +16,7 @@ continue to use the ThemeExtras manifest format.
   game source.
 - Theme backup and restore for paths declared by a theme.
 - Custom theme controls such as banners, ratings, links, completion
-  status, editable tags, and media controls.
+  status, editable tags, and banner data.
 - Additional value converters and commands exposed to XAML themes,
   including URL icon, power, inverse, multiply, and divide converters.
 - Optional game-menu integrations for selected Playnite extensions,
@@ -28,23 +28,32 @@ continue to use the ThemeExtras manifest format.
 
 ## Requirements and compatibility
 
-- Playnite Desktop 10 or newer.
-- Playnite API 6.4.0 or newer for the upstream 1.4.4 compatibility line.
+- The upstream 1.4.4 package declares Playnite API 6.4.0 and Playnite 10
+  as its compatibility baseline.
+- This fork's source currently references PlayniteSDK 6.18.0. That build
+  dependency does not, by itself, establish the minimum Playnite version
+  supported at runtime.
 - .NET Framework 4.6.2.
-- A Playnite installation capable of loading the ThemeExtras extension.
 - A theme that uses the ThemeExtras manifest format for theme-specific
   banners or persistent files.
 
-The project is a legacy .NET Framework project and is not an SDK-style
-project. Build instructions and external Playnite references are described
-in [the architecture documentation](docs/architecture.md).
+The project is a legacy .NET Framework project and is not SDK-style. See
+[development.md](docs/development.md) for build requirements and the
+compatibility caveats.
 
 ## Installation
 
-Install the built extension through the normal Playnite extension
-installation workflow. The repository itself is primarily a development
-repository; it does not currently publish a separate package from this
-README.
+The add-on manifest in this fork retains the upstream Addon ID and points
+to the upstream installer manifest. Installing ThemeExtras from Playnite's
+add-on browser therefore installs the upstream package, not the fork's
+newer source changes.
+
+To use fork-specific changes, build and package this repository by following
+[development.md](docs/development.md). The fork and upstream share an Addon
+ID, so they cannot be installed side by side as separate add-ons; installing
+or updating one may replace the other. See
+[release-process.md](docs/release-process.md) before publishing a fork
+package.
 
 Optional integrations are detected at runtime. ThemeExtras does not require
 those extensions to be installed.
@@ -71,15 +80,19 @@ All paths are relative to the theme directory. See
 [architecture.md](docs/architecture.md) for the complete manifest model and
 backup behavior.
 
-Platform and plugin banner files use the relevant platform specification
-ID, platform name, plugin ID, or source name as the file name. PNG and JPG
-banner files are supported. Website icons use the relevant domain or
-subdomain name.
+Banner filenames use the platform specification ID, platform name, plugin
+ID, or source name, depending on the configured folder. PNG and JPG are
+supported across banner categories; ICO files are also supported for
+platform-name, plugin-ID, and source-name banners. Website icons use the
+relevant domain or subdomain name. See the
+[theme-author guide](docs/theme-author-guide.md) for examples.
 
 ## User banner overrides
 
-ThemeExtras creates user override folders under Playnite's plugin data
-directory:
+ThemeExtras creates user override folders below Playnite's configuration
+directory. The example below assumes the default non-portable Playnite
+location; portable and custom installations use their configured
+`ConfigurationPath` instead:
 
 ```text
 %AppData%\Playnite\ExtensionsData\d2039edd-78f5-47c5-b190-72afef560fbe\Banners\
@@ -103,11 +116,21 @@ ThemeExtras can expose commands from optional extensions in the selected
 game menu. Current integrations and their behavior are listed in
 [integrations.md](docs/integrations.md).
 
-The ImageRotater integration adds an **Open ImageRotater Folders** submenu
-to the selected game's Details View context menu. It contains separate
-actions for `backgrounds`, `covers`, and `logos` under ImageRotater's
-per-game image directory. The parent item is disabled when none of those
-directories contains supported artwork.
+The ImageRotater integration exposes the extension's game-menu commands
+and settings. It also adds an **Open ImageRotater Folders** submenu to the
+selected game's Details View context menu, with separate actions for
+`backgrounds`, `covers`, and `logos`. The parent item is disabled when
+none of those directories contains supported artwork.
+
+## Documentation
+
+- [Theme author guide](docs/theme-author-guide.md)
+- [Architecture](docs/architecture.md)
+- [Optional integrations](docs/integrations.md)
+- [Troubleshooting](docs/troubleshooting.md)
+- [Development](docs/development.md)
+- [Release process](docs/release-process.md)
+- [Changelog](CHANGELOG.md)
 
 ## Troubleshooting
 
@@ -116,13 +139,10 @@ If a menu entry or banner is missing, start with
 
 ## Development
 
-Open `source\Extras.sln` with a .NET Framework-compatible Visual Studio
-installation. Playnite assemblies are external references and must be
-available on the development machine.
-
-The repository uses a legacy project format. Do not migrate it to
-SDK-style or introduce newer .NET requirements without a deliberate
-compatibility decision.
+See [development.md](docs/development.md) for build, package, and local
+testing instructions. The repository uses a legacy project format; do not
+migrate it to SDK-style or introduce newer .NET requirements without a
+deliberate compatibility decision.
 
 ## License and upstream
 

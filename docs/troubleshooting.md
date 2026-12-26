@@ -30,8 +30,11 @@ The ImageRotater entries are available only when ImageRotater is installed
 and the selected game has artwork in the corresponding directory. Check:
 
 1. Confirm that ImageRotater is installed and enabled.
-2. Confirm that the selected game's ImageRotater data is under:
+2. Locate Playnite's configured `ConfigurationPath`. For a standard
+   non-portable installation, the selected game's ImageRotater data is
+   under:
    `%AppData%\Playnite\ExtensionsData\72b7d457-0621-429b-8368-665bc53ff896\Images\<GameId>`.
+   Portable or custom installations use a different configuration path.
 3. Check the relevant `backgrounds`, `covers`, or `logos` directory.
 4. Confirm that the directory contains a supported file:
    `.jpg`, `.jpeg`, `.png`, `.bmp`, `.webp`, `.gif`, `.mp4`, or `.webm`.
@@ -59,11 +62,14 @@ or when the resolved path does not exist.
 Check the lookup inputs and paths:
 
 1. Confirm that the theme contains `themeExtras.yaml`.
-2. Confirm that `ThemeId` matches the installed theme.
+2. Confirm that the configured theme is the one containing this
+   `themeExtras.yaml`. The current fork parses `ThemeId`, but no active
+   runtime consumer for that field was found.
 3. Confirm that the configured banner path is relative to the theme root.
 4. Check the platform specification, platform name, plugin ID, or source
    name used by the game.
-5. Check the user override directory under:
+5. Check the user override directory under Playnite's configured
+   `ConfigurationPath`. For a standard non-portable installation, this is:
    `%AppData%\Playnite\ExtensionsData\d2039edd-78f5-47c5-b190-72afef560fbe\Banners`.
 6. Confirm that the image file name and extension match the expected key.
 7. Restart or reload the relevant Playnite view if a previously cached
@@ -93,6 +99,9 @@ problem, include:
 - selected game,
 - relevant configuration,
 - the complete error message and stack trace.
+
+For portable or custom Playnite installations, use that installation's
+configured data and log locations instead of assuming `%AppData%\Playnite`.
 
 ## Development troubleshooting
 

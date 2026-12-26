@@ -15,8 +15,11 @@ The current fork's runtime plugin ID is:
 d2039edd-78f5-47c5-b190-72afef560fbe
 ```
 
-The upstream 1.4.4 installer metadata targets Playnite API 6.4.0 and
-Playnite 10 or newer. The project targets .NET Framework 4.6.2.
+The upstream 1.4.4 installer metadata declares Playnite API 6.4.0; its
+release notes identify that compatibility line as Playnite 10 or newer.
+The current fork source references PlayniteSDK 6.18.0 and targets .NET
+Framework 4.6.2. The SDK package version is not a verified minimum runtime
+version; see [development.md](development.md).
 
 `ThemeExtras` initializes settings, discovers extended theme manifests,
 registers custom elements and converters, restores persistent theme files
@@ -36,15 +39,25 @@ when enabled, and creates the banner cache.
 | `Controls/` | XAML controls exposed to themes |
 | `Converters/` | XAML value converters exposed by the plugin |
 
-The public theme surface includes rating controls, editable game-property
-controls, completion-status controls, banners, links, and media controls.
-The plugin also exposes URL-icon, power, inverse, multiply, and divide
-converter types for theme bindings.
+The registered custom element names are `SettableCompletionStatus`,
+`SettableFavorite`, `SettableHidden`, `SettableUserScore`, `UserRating`,
+`CommunityRating`, `CriticRating`, `CompletionStatusComboBox`, `Banner`,
+`BannerData`, `Links`, and `EditableTags`. Each name is registered with
+suffixes `1` and `2` as well as the unsuffixed name. See the
+[theme-author guide](theme-author-guide.md) for XAML examples.
+
+`MediaElementControls` exists as a control class, but it is not included in
+the current `AddCustomElementSupport` element list. Do not rely on it as a
+registered ThemeExtras custom element unless that registration is added
+and tested.
+
+The plugin also registers URL-icon, power, inverse, multiply, divide,
+smoothing, and corner-radius converters for theme use.
 
 ## Theme manifest
 
 `ExtendedTheme` looks for `themeExtras.yaml` alongside a theme's regular
-manifest. The model currently supports:
+manifest. The manifest model declares:
 
 - `ThemeId`
 - `Recommendations`
@@ -62,15 +75,28 @@ Theme-relative paths are resolved against the theme root. Missing optional
 manifest values are allowed; features depending on them are simply not
 configured.
 
+`ThemeId` and `Recommendations` are present in the model, but no active
+consumer for either was found in the current fork. Do not rely on either
+field to affect runtime behavior until a consumer is implemented.
+
+`PersistentResources` is also present in the model and settings, but
+resource persistence is not implemented: `ExtendedTheme.GetResources`
+returns an empty dictionary and `SetResources` currently performs no work.
+Only `PersistentPaths` should be treated as an operational persistence
+feature.
+
 Banner file names are resolved from the relevant platform specification ID,
 platform name, plugin ID, or source name. Website icon files are resolved
-from the target domain or subdomain. PNG and JPG are the normal supported
-image formats for banner providers.
+from the target domain or subdomain. PNG and JPG are supported for all
+banner categories; ICO is additionally accepted for platform-name,
+plugin-ID, and source-name banners, but not platform-specification banners.
 
 ## Banner providers and precedence
 
 The cache combines the current theme's provider with the user override
-provider. User override paths are:
+provider. The path below assumes the standard non-portable Playnite
+configuration directory; portable and custom installations use Playnite's
+`ConfigurationPath` instead:
 
 ```text
 %AppData%\Playnite\ExtensionsData\d2039edd-78f5-47c5-b190-72afef560fbe\Banners\
@@ -101,11 +127,6 @@ uses `PersistentPaths` to preserve theme files across theme updates.
 Backups are stored in the plugin's Playnite extension data. The plugin
 restores files when a theme is loaded and backs up relevant files during
 shutdown or theme transitions.
-
-`PersistentResources` is represented in the manifest model, but parts of
-resource persistence remain intentionally limited in the current
-implementation. Verify `ExtendedTheme.cs` before relying on resource
-backup behavior.
 
 Themes should load images under `PersistentPaths` with WPF
 `BitmapCacheOption.OnLoad`. Keeping a file stream open can prevent the
@@ -169,6 +190,6 @@ subdirectories do not make an empty artwork folder appear available.
 ## Build constraints
 
 The project uses the existing non-SDK solution in `source/Extras.sln`.
-Playnite assemblies are external references. A successful build therefore
-requires a local Playnite installation or matching development binaries.
-Do not use SDK-style migration as a shortcut.
+Build requirements, NuGet dependencies, the post-build pack step, and
+local testing are documented in [development.md](development.md). Do not
+use SDK-style migration as a shortcut.
